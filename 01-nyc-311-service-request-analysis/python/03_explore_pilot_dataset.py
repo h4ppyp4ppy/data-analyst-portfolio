@@ -56,6 +56,26 @@ df["elapsed_hours"] = (
     df["closed_date"] - df["created_date"]
 ).dt.total_seconds() / 3600
 
+# Check for impossible durations (closure recorded before creation)
+invalid_durations = df["elapsed_hours"] < 0
+
+print("\nINVALID CLOSURE TIMES (closed_date earlier than created_date)")
+print(f"Records affected: {invalid_durations.sum()}")
+
+if invalid_durations.any():
+    print(
+        df.loc[
+            invalid_durations,
+            ["unique_key", "borough", "created_date", "closed_date", "elapsed_hours"]
+        ]
+    )
+
+    df = df.loc[~invalid_durations].copy()
+
+    print(
+        f"Excluded {invalid_durations.sum()} records from the duration analysis."
+    )
+
 print("\nCLOSURE TIME — FIRST FIVE RECORDS")
 print(df[["unique_key", "borough", "elapsed_hours"]].head())
 

@@ -20,7 +20,8 @@ params = {
         "AND status = 'Closed' "
         "AND closed_date IS NOT NULL "
         "AND complaint_type = 'Noise - Residential' "
-        "AND borough IS NOT NULL"
+        "AND borough IS NOT NULL "
+        "AND borough != 'Unspecified'"
     ),
     "$order": "created_date ASC, unique_key ASC",
     "$limit": 100
