@@ -92,10 +92,12 @@ The analysis runs as scripts, not as a notebook, and it does not use SQL or a bu
 - Documented data source and extraction process (`data/README.md`).
 - Python scripts that run from download to analysis dataset, in numbered order.
 - Six figures, listed in §10.
-- Two written findings, each with its sensitivity checks.
+- Two written findings, each with its sensitivity checks, plus a plain-language overview.
 - `requirements.txt`, so the pipeline can be rebuilt.
 
 ## 8. Findings
+
+New to the project? Read **[Overview — what this project does, in plain words](findings/00-overview.md)** first. It explains the question, both findings and the limits in about four minutes.
 
 - **[Finding 01 — Precinct 47 dominates 2025 Bronx Noise - Residential data](findings/01-precinct-47-noise-anomaly.md)**
   About 43,000 `Noise - Residential` requests were recorded against Precinct 47 in the Bronx
@@ -140,4 +142,4 @@ figures 02 to 06.
 | [03 — Closure time by category and borough](findings/figures/03-closure-time-by-category-and-borough.png) | Median closure time for each complaint type in each borough. Supports Finding 02 §4.1. |
 | [04 — Noise closure time distribution](findings/figures/04-noise-closure-time-distribution.png) | Distribution of recorded closure times for `Noise - Residential`. |
 | [05 — Illegal parking closure time distribution](findings/figures/05-illegal-parking-closure-time-distribution.png) | Distribution of recorded closure times for `Illegal Parking`. |
-| [06 — Heat/hot water closure time distribution](findings/figures/06-heat-hot-water-closure-distribution.png) | Distribution of recorded closure times for `HEAT/HOT WATER`. |
+| [06 — Heat/hot water closure time distribution](findings/figures/06-heat-hot-water-closure-time-distribution.png) | Distribution of recorded closure times for `HEAT/HOT WATER`. |

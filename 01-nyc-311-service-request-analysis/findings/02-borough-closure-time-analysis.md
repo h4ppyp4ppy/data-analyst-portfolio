@@ -13,7 +13,7 @@ Ranking the boroughs on raw median closure time puts Manhattan about **15× slow
 
 The three complaint types in this extract differ enormously in closure time — `HEAT/HOT WATER` closes about **28× slower** than `Illegal Parking` at the median — and the types are distributed very unevenly across boroughs. Standardising every borough to the citywide type mix and taking the median of the reweighted distribution collapses the spread: Manhattan falls from 25.13 h to **3.16 h**, the other four boroughs move by less than an hour, and the range narrows from 23.5 h to 8.0 h. Manhattan's raw ranking was largely explained by its complaint-type composition.
 
-Two notable within-category differences remain in the descriptive analysis: Manhattan has the highest observed median for `HEAT/HOT WATER` (65.58 h against Bronx 35.78 h), and Bronx `Noise - Residential` keeps a higher median after Precinct 47 is excluded (2.04 h against 0.87–1.16 h). Neither is established as a borough effect. No significance testing was run, and descriptor mix, precinct workload and dispatch practice are not controlled. The Bronx is also still the slowest borough after standardisation (10.08 h), mainly because Precinct 47 noise dominates its volume; part of that gap is explained by the reporting anomaly documented in [Finding 01](01-precinct-47-noise-anomaly.md), and the remainder is not explained by this dataset.
+Two notable within-category differences remain in the descriptive analysis: Manhattan has the highest observed median for `HEAT/HOT WATER` (65.58 h against Bronx 35.78 h), and Bronx `Noise - Residential` keeps a higher median after Precinct 47 is excluded (2.04 h against 0.87–1.16 h). Neither is established as a borough effect. No significance testing was run, and descriptor mix, precinct workload and dispatch practice are not controlled. The Bronx is also still the slowest borough after standardisation (10.08 h), and it stays slowest when the two Precinct 47 filing bursts are excluded (5.93 h). Part of its gap comes from the reporting anomaly documented in [Finding 01](01-precinct-47-noise-anomaly.md); the remainder is not explained by this dataset.
 
 **Consequence for the project:** any borough ranking built on pooled 311 closure times is unreliable until it is conditioned on complaint type and checked for reporting spikes. Borough comparisons in this project are reported within category, with a standardised view alongside the raw one.
 
@@ -84,9 +84,9 @@ Direct standardisation. Each record is weighted so that its complaint type contr
 
 The spread collapses. Manhattan's fall of 21.97 hours is almost the whole of the change: every other borough moves by under 0.8 hours, and the raw range of 23.48 hours narrows to 7.97 hours. Manhattan's apparent 15× lead over Staten Island was largely explained by its complaint-type composition — 59.5% of its requests are `HEAT/HOT WATER`, the slowest-closing type in this extract at the median. The size of the move shows how sensitive the ranking is to mix; it is not a decomposition of closure time into mix and non-mix components (§7). Staten Island and Brooklyn remain the two fastest; Queens sits near the citywide median.
 
-The Bronx is the slowest borough on both measures, and standardisation barely moves it (+0.36 h). That is not independent evidence of slow service: 39.1% of its reweighted mass is noise, and 87% of Bronx noise is Precinct 47 (Finding 01). Removing those records from both columns gives a Bronx raw median of 20.98 h and a standardised median of **5.73 h** — still the highest of the five, but no longer an order of magnitude out. Most of that move is the two reporting bursts, not the precinct: excluding only the 1–13 January window and the 24–25 January burst gives a standardised median of 5.93 h and a raw median of 20.83 h (EDA section 2c). The 258 Precinct 47 records outside those windows change the standardised figure by 0.20 h.
+The Bronx is the slowest borough on both measures, and standardisation barely moves it (+0.36 h). That is not independent evidence of slow service: 39.1% of its reweighted mass is noise, and 87% of Bronx noise is Precinct 47 (Finding 01). Removing those records from both columns gives a Bronx raw median of 20.98 h and a standardised median of **5.73 h** — still the highest of the five, but no longer an order of magnitude out. The raw median rises when Precinct 47 is removed because those records close quickly: Bronx noise has a 5.55 h median against heat at 35.78 h, so deleting it leaves a population that is mostly heat. Most of that move is the two reporting bursts, not the precinct: excluding only the 1–13 January window and the 24–25 January burst gives a standardised median of 5.93 h and a raw median of 20.83 h (EDA section 2c). The 258 Precinct 47 records outside those windows change the standardised figure by 0.20 h.
 
-**Why not a weighted average of the three medians.** An earlier version of this table summed category medians weighted by the citywide shares (Bronx `0.391 × M_noise + 0.371 × M_heat + 0.238 × M_parking` = 16.23 h). That is a weighted mean of three medians, not the median of any population, so it cannot be differenced against the raw median. It also exaggerates every borough by placing each category's median on equal footing regardless of where the mass sits inside the category — the citywide figure under that method is 18.64 h against a standardised median of 3.97 h. Under it the Bronx looked fastest (16.23 h); under the standardised median it is slowest (10.08 h). The index is retained in §8 as `median_index` for continuity, and is labelled a complaint-mix-weighted median index wherever it appears.
+**Why not a weighted average of the three medians.** An earlier version of this table summed category medians weighted by the citywide shares (Bronx `0.391 × M_noise + 0.371 × M_heat + 0.238 × M_parking` = 16.23 h). That is a weighted mean of three medians, not the median of any population, so it cannot be differenced against the raw median. It also exaggerates every borough by placing each category's median on equal footing regardless of where the mass sits inside the category — the citywide figure under that method is 18.64 h against a standardised median of 3.97 h. Under it the Bronx looked fastest (16.23 h); under the standardised median it is slowest (10.08 h). The index is retained in §9 as `median_index` for continuity, and is labelled a complaint-mix-weighted median index wherever it appears.
 
 ### 4.3 Within-category differences that remain
 
@@ -173,7 +173,25 @@ A closure timestamp records that a ticket was closed, not that the condition was
 
 ---
 
-## 8. Reproduce
+## 8. Recommendations
+
+These follow from the findings above. Each one says what the evidence supports, and stops where it stops.
+
+1. **Compare boroughs within a complaint type, not across all of them.** A pooled 311 closure-time ranking mainly ranks complaint mix, not service. Any borough figure published from this data should name the type, or come with the standardised column beside it (§4.2). Do not publish the raw ranking alone.
+
+2. **Check for filing bursts before any time or geography comparison.** One precinct supplied 61% of the city's noise records in this month. Keep those records in the extract and flag them, then report the result with and without the flag (§6.1). A weekday or borough pattern built on unfiltered 311 data can be a record of who filed, not what happened.
+
+3. **Do not use closure time to rank borough performance.** The timestamp records a closed ticket, not a fixed problem (§6.2). Neither this note nor Finding 01 supports a claim that one borough serves residents better. If a performance question is asked, say plainly that this data cannot answer it.
+
+4. **Attach denominators before making any demand claim.** The extract has no population or housing-unit counts (§7), so a high record count is not high demand. A per-capita rate needs an outside population source joined on borough.
+
+5. **Test the two surviving differences before naming them.** Manhattan's heat median (65.58 h) and the Bronx noise median after Precinct 47 is removed (2.04 h) are the only within-category gaps left (§4.3). Both are worth a formal test with confidence intervals, and the Bronx one also needs descriptor mix and precinct workload. Until then they stay descriptive.
+
+6. **Treat a faster closure as a shorter queue, not a better result.** Response time is one dimension. A complete view needs re-open rates, inspection outcomes and resident satisfaction, none of which are in this extract (§6.2).
+
+---
+
+## 9. Reproduce
 
 Every table in this note reproduces from `python/11_eda_january_2025.py`. Section references:
 
