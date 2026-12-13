@@ -84,7 +84,7 @@ Direct standardisation. Each record is weighted so that its complaint type contr
 
 The spread collapses. Manhattan's fall of 21.97 hours is almost the whole of the change: every other borough moves by under 0.8 hours, and the raw range of 23.48 hours narrows to 7.97 hours. Manhattan's apparent 15× lead over Staten Island was largely explained by its complaint-type composition — 59.5% of its requests are `HEAT/HOT WATER`, the slowest-closing type in this extract at the median. The size of the move shows how sensitive the ranking is to mix; it is not a decomposition of closure time into mix and non-mix components (§7). Staten Island and Brooklyn remain the two fastest; Queens sits near the citywide median.
 
-The Bronx is the slowest borough on both measures, and standardisation barely moves it (+0.36 h). That is not independent evidence of slow service: 39.1% of its reweighted mass is noise, and 87% of Bronx noise is Precinct 47 (Finding 01). Removing those records from both columns gives a Bronx raw median of 20.98 h and a standardised median of **5.73 h** — still the highest of the five, but no longer an order of magnitude out.
+The Bronx is the slowest borough on both measures, and standardisation barely moves it (+0.36 h). That is not independent evidence of slow service: 39.1% of its reweighted mass is noise, and 87% of Bronx noise is Precinct 47 (Finding 01). Removing those records from both columns gives a Bronx raw median of 20.98 h and a standardised median of **5.73 h** — still the highest of the five, but no longer an order of magnitude out. Most of that move is the two reporting bursts, not the precinct: excluding only the 1–13 January window and the 24–25 January burst gives a standardised median of 5.93 h and a raw median of 20.83 h (EDA section 2c). The 258 Precinct 47 records outside those windows change the standardised figure by 0.20 h.
 
 **Why not a weighted average of the three medians.** An earlier version of this table summed category medians weighted by the citywide shares (Bronx `0.391 × M_noise + 0.371 × M_heat + 0.238 × M_parking` = 16.23 h). That is a weighted mean of three medians, not the median of any population, so it cannot be differenced against the raw median. It also exaggerates every borough by placing each category's median on equal footing regardless of where the mass sits inside the category — the citywide figure under that method is 18.64 h against a standardised median of 3.97 h. Under it the Bronx looked fastest (16.23 h); under the standardised median it is slowest (10.08 h). The index is retained in §8 as `median_index` for continuity, and is labelled a complaint-mix-weighted median index wherever it appears.
 
@@ -183,7 +183,8 @@ Every table in this note reproduces from `python/11_eda_january_2025.py`. Sectio
 | §3 type mix by borough | 1 (share of each borough's requests) |
 | §4.1 raw borough medians | 2b (`median_raw`) |
 | §4.2 standardised medians | 2b (`median_std`, `change_std`) |
-| §4.2 standardisation without Precinct 47 | 2b-SENS (`median_std`, `change_std`) |
+| §4.2 standardisation without the two bursts | 2c (`median_std`, `change_std`) |
+| §4.2 standardisation without Precinct 47 | 2d (`median_std`, `change_std`) |
 | §4.2 weighted index | 2b (`median_index`) |
 | §4.3 heat by borough | 2 |
 | §4.3 noise with and without P47 | 3 |

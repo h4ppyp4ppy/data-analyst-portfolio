@@ -100,10 +100,12 @@ To manage the volume of data:
 2. `python/09_combine_january_2025.py` — combine and validate the master dataset.
 3. `python/10_validate_master_dataset.py` — profile the master dataset.
 4. `python/12_build_analysis_dataset.py` — add analysis flags and closure-time fields.
+5. `python/11_eda_january_2025.py` — run the analysis on that dataset.
+6. `python/13` to `python/18` — build the figures in `findings/figures/`.
 
-## 8. Planned Analysis (January 2025)
+## 8. Analysis Scope (January 2025)
 
-The exploratory analysis will investigate:
+The exploratory analysis covers:
 
 1. Number of requests by category and borough.
 2. Mean and median recorded closure time.
@@ -116,7 +118,7 @@ The exploratory analysis will investigate:
 9. Share of requests still open, by category and borough.
 10. Agency mix within each category.
 
-The findings will be used to identify patterns and potential areas for further operational investigation. Monthly and seasonal trends are not answerable with a one-month extract and are deferred.
+The results are reported in `findings/`. Monthly and seasonal trends are not answerable with a one-month extract and are deferred.
 
 ## 9. Data Quality Considerations
 
@@ -187,7 +189,7 @@ Downloaded CSV files are kept locally and excluded from GitHub. Data sources and
 
 ## 12. Project Status
 
-**Current stage:** January 2025 extraction complete — 15 partitions, 181,204 records, combined and validated. Analysis conventions and flags are implemented, and the exploratory analysis sections are written in `python/11_eda_january_2025.py`.
+**Current stage:** complete for January 2025. The extract has 15 partitions and 181,204 records, combined and validated. Analysis conventions and flags are implemented in `python/12_build_analysis_dataset.py`. The analysis runs in `python/11_eda_january_2025.py`, and the results are written up in Finding 01 and Finding 02.
 
-**Next stage:** Interpretation, visualisation and written findings from the EDA output.
+**Next stage:** none for this extract. A longer extract is needed before monthly or seasonal questions.
 

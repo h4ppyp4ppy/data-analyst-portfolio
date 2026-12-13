@@ -7,7 +7,7 @@ This project analyses real public service requests submitted through NYC 311, Ne
 
 The objective is to investigate service request patterns, compare recorded closure times, identify operational trends, and discover potential areas for improvement. Closure time is used throughout as a recorded administrative timestamp, not as evidence that a reported condition was resolved.
 
-The analysis will use publicly available data from NYC Open Data.
+The analysis uses publicly available data from NYC Open Data.
 
 ## 2. Business Objectives
 
@@ -68,32 +68,32 @@ Volumes are reported as counts. The extract carries no population or housing-uni
 
 ## 5. Tools and Technologies
 
-- SQL (SQLite)
-- Python (Pandas, NumPy, Matplotlib)
-- Jupyter Notebook
-- Power BI
-- Git and GitHub
+- Python 3, with pandas for data processing and NumPy for calculations.
+- Matplotlib for the figures.
+- `requests` for the NYC Open Data API.
+- Git and GitHub for version control.
+
+The analysis runs as scripts, not as a notebook, and it does not use SQL or a business-intelligence tool. See `requirements.txt` for the Python packages.
 
 ## 6. Project Workflow
 
-1. Explore the source database and understand its structure.
+1. Explore the source dataset and understand its structure.
 2. Identify relevant columns and data types.
-3. Retrieve a suitable dataset through the API.
+3. Retrieve the extract through the API.
 4. Perform data quality checks.
 5. Clean and prepare the data.
-6. Analyse the data using SQL.
-7. Perform exploratory data analysis using Python.
-8. Calculate relevant performance indicators.
-9. Build an interactive Power BI dashboard.
-10. Present findings and recommendations.
+6. Run the exploratory analysis in Python.
+7. Calculate the closure-time measures.
+8. Build the figures.
+9. Present findings and recommendations.
 
-## 7. Expected Deliverables
+## 7. Deliverables
 
-- Documented data source and extraction process.
-- SQL queries and analysis.
-- Python exploratory analysis notebook.
-- Interactive Power BI dashboard.
-- Summary of findings and recommendations.
+- Documented data source and extraction process (`data/README.md`).
+- Python scripts that run from download to analysis dataset, in numbered order.
+- Six figures, listed in §10.
+- Two written findings, each with its sensitivity checks.
+- `requirements.txt`, so the pipeline can be rebuilt.
 
 ## 8. Findings
 
@@ -118,10 +118,26 @@ Volumes are reported as counts. The extract carries no population or housing-uni
 
 ## 9. Project Status
 
-Data extraction and validation are complete for January 2025 (three categories × five boroughs).
-Analysis flags and closure-time rules are implemented, and the exploratory analysis script is
-written. The primary research question has been answered in Finding 02, which supersedes the
-interpretation step for the borough comparison. The standardised borough comparison and the
-weekday-by-date check behind it are now part of the EDA script (sections 2b and 5d), so every table
-in Finding 02 reproduces from the pipeline. Visualisation is next. The data-quality finding is
-documented in Finding 01 and is carried into the analysis design.
+Extraction, validation and analysis are complete for January 2025: three categories × five
+boroughs, 181,204 records. The primary research question is answered in Finding 02, and every table
+in Finding 02 reproduces from the pipeline. The borough comparison, including the standardised
+view (sections 2b–2d) and the weekday-by-date check (section 5d), runs from
+`python/11_eda_january_2025.py`. The six figures come from `python/13` to `python/18`. The
+data-quality finding is documented in Finding 01 and is carried into the analysis design.
+
+Scope limits: one month of data, so no trend or seasonal claim is made, and no significance
+testing is applied to any difference.
+
+## 10. Figures
+
+All figures are in `findings/figures/`. Script 13 makes figure 01; scripts 14 to 18 make
+figures 02 to 06.
+
+| Figure | Shows |
+|---|---|
+| [01 — P47 noise requests by day](findings/figures/01-p47-noise-by-date.png) | Daily `Noise - Residential` volume in the Bronx, with both burst windows shaded. Supports Finding 01. |
+| [02 — Raw vs standardised median by borough](findings/figures/02-borough-raw-vs-standardised-median.png) | Raw and type-standardised median closure time for each borough. Supports Finding 02 §4.2. |
+| [03 — Closure time by category and borough](findings/figures/03-closure-time-by-category-and-borough.png) | Median closure time for each complaint type in each borough. Supports Finding 02 §4.1. |
+| [04 — Noise closure time distribution](findings/figures/04-noise-closure-time-distribution.png) | Distribution of recorded closure times for `Noise - Residential`. |
+| [05 — Illegal parking closure time distribution](findings/figures/05-illegal-parking-closure-time-distribution.png) | Distribution of recorded closure times for `Illegal Parking`. |
+| [06 — Heat/hot water closure time distribution](findings/figures/06-heat-hot-water-closure-distribution.png) | Distribution of recorded closure times for `HEAT/HOT WATER`. |

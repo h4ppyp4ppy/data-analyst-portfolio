@@ -5,6 +5,8 @@ Descriptive analysis of the prepared dataset:
   1. Volume by category and borough
   2. Closure-time distribution by category and borough
   2b. Borough medians: raw, directly standardised, and a weighted index
+  2c. Sensitivity: both Precinct 47 bursts excluded
+  2d. Sensitivity: all Precinct 47 noise excluded
   3. Noise - Residential with and without Precinct 47
   4. Descriptor and channel mix
   5. Day-of-week and hour-of-day patterns
@@ -140,7 +142,7 @@ print_table(
 
 
 # --------------------------------------------------
-# 2b. BOROUGH MEDIANS — RAW, STANDARDISED, WEIGHTED INDEX
+# 2b–2d. BOROUGH MEDIANS AND THE TWO PRECINCT 47 SENSITIVITY CHECKS
 # --------------------------------------------------
 
 # The standardised median compares boroughs using the same complaint-type
@@ -363,11 +365,60 @@ print_table(
 )
 
 
-# 7. Sensitivity analysis: remove ALL Precinct 47 noise requests
+# 2c. SENSITIVITY ANALYSIS — BOTH PRECINCT 47 BURSTS EXCLUDED
 #
-# Important: the original citywide complaint-type weights are retained.
-# This means we test the effect of removing Precinct 47 records without
-# changing the target complaint-type composition.
+# Only the two identified bursts are removed. Precinct 47 noise requests
+# outside those periods stay in the data.
+# The weights stay at the original citywide complaint-type shares.
+
+duration_no_bursts = duration[
+    ~duration["in_p47_burst"]
+].copy()
+
+standardised_no_bursts = pd.Series(
+    {
+        borough: standardised_median(
+            duration_no_bursts[
+                duration_no_bursts["borough"].eq(borough)
+            ]
+        )
+        for borough in BOROUGHS
+    },
+    name="median_std"
+)
+
+no_bursts_comparison = pd.DataFrame({
+    "requests": duration_no_bursts.groupby("borough").size(),
+
+    "median_raw": duration_no_bursts.groupby("borough")[
+        "elapsed_hours"
+    ].median(),
+
+    "median_std": standardised_no_bursts
+})
+
+no_bursts_comparison["change_std"] = (
+    no_bursts_comparison["median_std"]
+    - no_bursts_comparison["median_raw"]
+)
+
+no_bursts_comparison = (
+    no_bursts_comparison
+    .reindex(BOROUGHS)
+    .round(2)
+)
+
+print_table(
+    "2c. EXCLUDING BOTH PRECINCT 47 BURSTS — RAW VS STANDARDISED",
+    no_bursts_comparison
+)
+
+
+# 2d. SENSITIVITY ANALYSIS — ALL PRECINCT 47 NOISE EXCLUDED
+#
+# Every Precinct 47 noise request is removed, inside and outside the bursts.
+# The original citywide complaint-type weights are retained, so this tests
+# the removal without changing the target complaint-type composition.
 
 duration_no_p47 = duration[
     ~duration["is_p47_noise"]
@@ -407,7 +458,7 @@ no_p47_comparison = (
 )
 
 print_table(
-    "2b-SENS. EXCLUDING ALL PRECINCT 47 NOISE — RAW VS STANDARDISED",
+    "2d. EXCLUDING ALL PRECINCT 47 NOISE — RAW VS STANDARDISED",
     no_p47_comparison
 )
 
