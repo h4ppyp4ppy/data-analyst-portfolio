@@ -225,3 +225,10 @@ __marimo__/
 
 # Ignore downloaded CSV files in all data subfolders
 01-nyc-311-service-request-analysis/data/**/*.csv
+
+# Citi Bike project - downloaded trips and local database files
+02-citibike-weather/data/raw/
+02-citibike-weather/data/processed/
+02-citibike-weather/data/*.log
+02-citibike-weather/*.duckdb
+02-citibike-weather/*.duckdb.wal
