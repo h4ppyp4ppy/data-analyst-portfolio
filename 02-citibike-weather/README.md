@@ -41,7 +41,7 @@ python/02_fetch_weather.py        # daily weather for the same period
 python/03_build_database.py       # views over the Parquet files
 sql/*.sql                         # the questions, as SQL
 python/04_run_sql.py              # runs every SQL file (add a prefix to pick)
-python/05_charts.py               # the three figures
+python/05_charts.py               # the four figures
 python/06_check_station_stability.py  # does the station order hold?
 ```
 
@@ -114,8 +114,8 @@ Limits of this method:
 
 ## 8. Charts
 
-Three figures, all made by `python/05_charts.py` from the CSV files in
-`data/results/`.
+Four figures, all made by `python/05_charts.py` from the CSV files in
+`data/results/`. Three are below, and the fourth is in §10.
 
 ![Citi Bike rides per day, April to September 2025, with wet days in red](findings/figures/01-daily-rides-and-wet-days.png)
 
@@ -176,6 +176,12 @@ matched, classic-bike rides fall 18.1% and e-bike rides 13.4%:
 | Weekend | −15.4% | −13.5% | 1.8 |
 | All days | −18.1% | −13.4% | 4.7 |
 
+![Change in rides per day on wet days, classic bikes and e-bikes, by day kind](findings/figures/04-rain-drop-by-bike-kind.png)
+
+**04 — The drop by bike kind.** Each pair of bars comes from the same days, so the
+difference is the bike, not the weather. The gap is widest on weekdays and almost
+gone at the weekend.
+
 The gap is not a rider effect: it is 4.6 points inside member trips and
 6.7 points inside casual trips. The direction holds in both halves of the
 season. The cause is not in the file. E-bikes cost more per minute, and
@@ -192,7 +198,7 @@ The full result is in
 - [x] Database and views
 - [x] Seven SQL questions, results in `data/results/`
 - [x] Temperature control
-- [x] Three charts
+- [x] Four charts
 - [x] Finding note: [`findings/01-rain-and-ridership.md`](findings/01-rain-and-ridership.md)
 - [x] Station analysis, and a check that it holds: [`findings/02-station-level-rain.md`](findings/02-station-level-rain.md)
 - [x] Bike type analysis: [`findings/03-rain-by-bike-type.md`](findings/03-rain-by-bike-type.md)

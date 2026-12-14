@@ -52,6 +52,10 @@ The same method on all rides gives −14.7% for the city. That is close to the �
 
 The dry and wet columns are rides per day, averaged over the months and weighted by wet days. They are not the plain daily average, so they do not match the week counts.
 
+![Change in rides per day on wet days, classic bikes and e-bikes, by day kind](figures/04-rain-drop-by-bike-kind.png)
+
+**Figure 04 — The drop by bike kind.** Each pair of bars uses the same wet days, so the difference is the bike, not the weather. The gap is widest on weekdays and almost gone at the weekend.
+
 ### 4.2 Does a split remove the gap?
 
 | Split | Wet days | Classic change | E-bike change | Gap |

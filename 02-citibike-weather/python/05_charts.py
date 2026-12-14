@@ -1,14 +1,15 @@
-"""Make the three charts for the Citi Bike weather project.
+"""Make the four charts for the Citi Bike weather project.
 
 Usage:
     python python/05_charts.py
 
 Reads the CSV files in data/results (written by python/04_run_sql.py) and
-writes three PNG files to findings/figures/.
+writes four PNG files to findings/figures/.
 
 1. Daily rides, with wet days marked.
 2. Average rides per day, wet against dry, by rider type and day kind.
 3. Percentage drop on wet days, by temperature band.
+4. Percentage drop on wet days, classic bikes against e-bikes.
 """
 
 from pathlib import Path
@@ -30,6 +31,8 @@ WET_COLOUR = "#8c2f39"
 DRY_COLOUR = "#9aa3ab"
 MEMBER_COLOUR = "#3d5a80"
 CASUAL_COLOUR = "#ee8434"
+CLASSIC_COLOUR = "#6d7b8d"
+EBIKE_COLOUR = "#2a7f62"
 
 figure_dir.mkdir(parents=True, exist_ok=True)
 
@@ -259,16 +262,96 @@ def chart_drop_by_temperature() -> Path:
 
 
 # --------------------------------------------------
-# 5. MAIN
+# 5. CHART 4 — THE DROP BY BIKE KIND
+# --------------------------------------------------
+
+def chart_drop_by_bike_kind() -> Path:
+    data = pd.read_csv(results_dir / "06_rain_by_bike_type.csv")
+    data = data.set_index("day_kind")
+
+    groups = [
+        ("Weekday", "weekday"),
+        ("Weekend", "weekend"),
+        ("All days", "total"),
+    ]
+
+    positions = range(len(groups))
+    width = 0.36
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+
+    for offset, column, colour, label in (
+        (-width / 2, "classic_pct_change", CLASSIC_COLOUR, "Classic bike"),
+        (width / 2, "electric_pct_change", EBIKE_COLOUR, "E-bike"),
+    ):
+        values = [data.loc[key, column] for _, key in groups]
+
+        bars = ax.bar(
+            [index + offset for index in positions],
+            values,
+            width,
+            color=colour,
+            label=label,
+        )
+
+        for bar, value in zip(bars, values):
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                value - 0.7,
+                f"{value:+.1f}%",
+                ha="center",
+                va="top",
+                fontsize=9,
+                color=colour,
+            )
+
+    for index, (_, key) in enumerate(groups):
+        gap = data.loc[key, "gap_points"]
+        ax.text(
+            index,
+            2.5,
+            f"gap {gap:.1f} points",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            color="#555555",
+        )
+
+    ax.axhline(0, color="#333333", linewidth=1)
+
+    ax.set_xticks(list(positions))
+    ax.set_xticklabels([label for label, _ in groups])
+    ax.set_ylabel("Change in rides per day on wet days (%)")
+    ax.set_ylim(data[["classic_pct_change", "electric_pct_change"]].min().min() * 1.4, 9)
+
+    ax.set_title(
+        "E-bike rides lose less to the rain than classic-bike rides\n"
+        "Change in rides per day, wet against dry days in the same month",
+        fontsize=12,
+    )
+
+    style_axes(ax)
+    ax.legend(frameon=False, loc="lower left", ncol=2)
+
+    fig.tight_layout()
+    output_path = figure_dir / "04-rain-drop-by-bike-kind.png"
+    fig.savefig(output_path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    return output_path
+
+
+# --------------------------------------------------
+# 6. MAIN
 # --------------------------------------------------
 
 def main() -> None:
-    """Make the three charts and report what they hold."""
+    """Make the four charts and report what they hold."""
 
     for path in (
         chart_daily_rides(),
         chart_wet_against_dry(),
         chart_drop_by_temperature(),
+        chart_drop_by_bike_kind(),
     ):
         print(f"Saved: {path.relative_to(project_dir)}")
 
