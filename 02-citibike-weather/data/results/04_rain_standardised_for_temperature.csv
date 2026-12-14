@@ -1,0 +1,4 @@
+day_kind,member_pct_simple,member_pct_same_temp,casual_pct_simple,casual_pct_same_temp,total_pct_simple,total_pct_same_temp,fewest_wet_days_in_a_band
+all days,-13.2,-11.5,-23.9,-22.2,-15.4,-13.7,21
+weekday,-13.1,-11.2,-21.4,-19.9,-14.6,-12.7,16
+weekend,-15.5,-13.1,-25.5,-21.7,-18.3,-15.4,4

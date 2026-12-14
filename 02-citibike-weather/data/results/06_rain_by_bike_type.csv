@@ -1,0 +1,4 @@
+day_kind,wet_days,classic_dry_per_day,classic_wet_per_day,classic_pct_change,electric_dry_per_day,electric_wet_per_day,electric_pct_change,gap_points
+weekday,50,50874.0,41216.0,-19.0,116258.0,100666.0,-13.4,5.6
+weekend,18,44545.0,37695.0,-15.4,104958.0,90741.0,-13.5,1.8
+total,68,49198.0,40284.0,-18.1,113267.0,98039.0,-13.4,4.7
