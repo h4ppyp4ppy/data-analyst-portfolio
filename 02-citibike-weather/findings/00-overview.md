@@ -31,8 +31,9 @@ Two words used everywhere in this project:
 - **Wet day** — a day with 1 mm of rain or more. Of the 183 days, 68 are wet and 115 are dry.
 - **Month matched** — the trip file grows through the season. April has about 124,000 rides a
   day and September about 176,000, so a plain wet-day average would mix the rain with the
-  season. Every comparison in this project puts a station, a bike kind or a rider type against
-  its own dry days **in the same month**. That way the season cancels out.
+  season. The station result and the bike-kind result compare each station or bike kind with
+  its own dry days **in the same month**. That way the season cancels out. The temperature
+  control in Finding 01 compares days in the same temperature band instead.
 
 ## 3. What we found
 
@@ -55,7 +56,7 @@ runs from 2.7% to 35.6%. Seven of the ten biggest losses are along the Hudson Ri
 ride for the ride itself. The ten smallest are offices and homes: Park Avenue, Madison Avenue,
 Astoria, Greenpoint.
 
-Rider mix explains most of this. Stations with few casual riders lose about 11%. Stations with
+Rider mix explains much of this. Stations with few casual riders lose about 11%. Stations with
 many casual riders lose about 17%. One station's exact rank is noisy, so the result is reported
 in groups, not as a league table.
 
@@ -79,7 +80,7 @@ data has no prices and no record of the bikes left at each dock.
   another.
 - **Rides, not people.** One person riding twice counts twice.
 - **A wet day can be a short storm.** A hot day with one downpour counts as wet.
-- **No "resolved" claim.** The file says a trip happened; it says nothing about comfort or safety.
+- **No claim about comfort or safety.** The file says a trip happened; it says nothing more.
 
 ## 5. How to read the rest
 

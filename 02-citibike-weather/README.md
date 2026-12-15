@@ -27,7 +27,7 @@ Sub-questions:
 | Citi Bike trip data, public S3 bucket | Every trip: start and end time, start and end station, bike type, rider type | `python/01_fetch_month.py` |
 | Open-Meteo archive API | Daily rain, temperature, wind for New York | `python/02_fetch_weather.py` |
 
-Scope so far: **April to September 2025**, six months, about 5.1 GB to
+Scope: **April to September 2025**, six months, about 5.1 GB to
 download. Only about 10% of that stays on disk, because each month is
 converted to Parquet and the raw files are deleted.
 
@@ -49,11 +49,13 @@ python/05_charts.py               # the four figures
 python/06_check_station_stability.py  # does the station order hold?
 ```
 
-Run from this folder with `../venv/bin/python`. The SQL files run in
+Set up once from the repository root: `python3 -m venv venv` and
+`venv/bin/pip install -r 02-citibike-weather/requirements.txt`. Then run
+from this folder with `../venv/bin/python`. The SQL files run in
 name order, and `04_run_sql.py` takes an optional prefix, for example
 `python/04_run_sql.py 03`.
 
-## 5. Data notes found so far
+## 5. Data notes
 
 - Timestamps in the trip files are already local New York time. No
   conversion is needed before joining to weather.
@@ -62,7 +64,7 @@ name order, and `04_run_sql.py` takes an optional prefix, for example
   station-level results and kept for citywide counts.
 - A handful of rides (101 in April) fall before the month starts.
 
-## 6. First result
+## 6. Rain result
 
 Six months loaded: **28,206,527 trips**, April to September 2025.
 

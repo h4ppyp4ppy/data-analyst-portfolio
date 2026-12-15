@@ -1,4 +1,4 @@
-# Finding 02 — Rain hits the waterfront hardest, and rider mix explains most of it
+# Finding 02 — Rain hits the waterfront hardest, and rider mix explains much of it
 
 **Status:** Result holds as a group pattern. A single station's rank is noisy.
 **Dataset:** Citi Bike trip data, April to September 2025 (28,206,527 trips); Open-Meteo daily weather for New York
@@ -14,7 +14,7 @@ Every kept station lost rides on wet days, but the size of the loss varies a lot
 - The smallest loss is **−2.7%** and the largest is **−35.6%**. The median station is **−13.3%**. The city as a whole, measured the same way, is **−14.7%**.
 - **The stations that lose the most rides are on the Hudson River side and next to Central Park.** Seven of the ten biggest losses sit along the West Side greenway. They are places people ride to for the ride itself.
 - **The stations that keep going are commuter stations.** Four of the ten smallest losses are on or near Park Avenue in Midtown. The rest are residential streets in Brooklyn, Queens and the East Village.
-- **Rider mix explains most of the pattern.** Group the stations by the share of casual riders, and the average loss rises steadily from −11.1% in the lowest group to −17.4% in the highest. The correlation between casual share and the size of the drop is −0.65.
+- **Rider mix explains much of the pattern.** Group the stations by the share of casual riders, and the average loss rises steadily from −11.1% in the lowest group to −17.4% in the highest. The correlation between casual share and the size of the drop is −0.65.
 - **A single station's rank is not stable.** Split the wet days two ways and the station order changes. Use the groups, not the ranking.
 
 ---
@@ -45,11 +45,11 @@ The same station method gives −14.7% for the whole city. That is close to the 
 | Measure | Value |
 |---|---:|
 | Stations | 347 |
-| Smallest loss | −2.7% |
+| Largest loss | −35.6% |
 | Lower quartile | −15.9% |
 | Median | −13.3% |
 | Upper quartile | −11.2% |
-| Largest loss | −35.6% |
+| Smallest loss | −2.7% |
 | City (same method) | −14.7% |
 
 Fourteen stations lost less than 8% of their rides. Twenty-four lost more than 20%.
