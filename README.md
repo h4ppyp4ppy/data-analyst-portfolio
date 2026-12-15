@@ -22,6 +22,7 @@ New York weather from the Open-Meteo archive. Rain cuts ridership by about 14% o
 temperature is taken into account, and weekend leisure trips fall hardest.
 
 - [Project README](02-citibike-weather/README.md)
+- [Overview — what this project does, in plain words](02-citibike-weather/findings/00-overview.md)
 - [Finding 01 — Rain and ridership](02-citibike-weather/findings/01-rain-and-ridership.md)
 - [Finding 02 — Station-level rain response](02-citibike-weather/findings/02-station-level-rain.md)
 - [Finding 03 — E-bike and classic-bike rides](02-citibike-weather/findings/03-rain-by-bike-type.md)

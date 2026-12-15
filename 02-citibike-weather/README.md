@@ -1,6 +1,10 @@
 # Project 02 — Citi Bike and the weather
 
-Work in progress. Results land here as each step is checked.
+How rain changes Citi Bike ridership, station by station and bike by bike.
+
+**New here?** Read [the overview](findings/00-overview.md) first. It gives the three
+findings in plain words. The full method is in this file, and the evidence is in
+[`findings/`](findings/).
 
 ## 1. The question
 
@@ -120,7 +124,7 @@ Four figures, all made by `python/05_charts.py` from the CSV files in
 ![Citi Bike rides per day, April to September 2025, with wet days in red](findings/figures/01-daily-rides-and-wet-days.png)
 
 **01 — Daily rides, with wet days marked.** The season grows from about
-110,000 rides a day in April to about 170,000 in September. Red dots are
+124,000 rides a day in April to about 176,000 in September. Red dots are
 wet days. Most of them sit below the days around them, but not all: a
 warm wet day can still be a busy day.
 
@@ -196,7 +200,8 @@ The full result is in
 - [x] Download and convert six months (28,206,527 trips)
 - [x] Weather data (183 days, 68 of them wet)
 - [x] Database and views
-- [x] Seven SQL questions, results in `data/results/`
+- [x] Eight SQL questions, results in `data/results/`
+- [x] Overview: [`findings/00-overview.md`](findings/00-overview.md)
 - [x] Temperature control
 - [x] Four charts
 - [x] Finding note: [`findings/01-rain-and-ridership.md`](findings/01-rain-and-ridership.md)

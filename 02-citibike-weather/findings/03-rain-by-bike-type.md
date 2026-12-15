@@ -2,7 +2,7 @@
 
 **Status:** The gap holds in every split. Its cause is not testable with this data.
 **Dataset:** Citi Bike trip data, April to September 2025 (28,206,527 trips); Open-Meteo daily weather for New York
-**Figures verified:** 14 December 2026, from `data/results/06_rain_by_bike_type.csv` and `data/results/07_rain_by_bike_type_split.csv`
+**Figures verified:** 14 December 2026, from `data/results/06_rain_by_bike_type.csv`, `data/results/07_rain_by_bike_type_split.csv` and `data/results/08_bike_mix.csv`
 **Scope of this note:** All trips. The city runs classic bikes and pedal-assist e-bikes, and each trip records which one was used.
 
 ---
@@ -14,7 +14,7 @@
 - **The gap is a weekday gap.** On weekdays classic bikes fall 19.0% and e-bikes 13.4%, a gap of 5.6 points. At the weekend the two are close: 15.4% against 13.5%, a gap of 1.8 points.
 - **It is not a rider effect.** Inside member trips the gap is 4.6 points; inside casual trips it is 6.7 points. Casual riders use e-bikes a little more (74.1% of their trips, against 69.2% for members), but the gap appears inside both groups.
 - **It is not a seasonal effect.** The whole effect is larger in April to June (gap 5.3 points) than in July to September (gap 3.4 points), but the direction is the same.
-- **The mix moves only a little.** E-bikes take 69.8% of rides on dry days and 70.9% on wet days, measured the same way.
+- **The mix moves only a little.** E-bikes take 69.8% of rides on dry days and 71.0% on wet days, measured the same way.
 - **The cause is not in this file.** The trip data records the bike used, not the price paid or the bikes available on the street.
 
 ---
@@ -75,9 +75,9 @@ The gap is present in all four rows. It is largest for casual riders, which fits
 | Member trips | 69.2% |
 | Casual trips | 74.1% |
 | Dry days, month matched | 69.8% |
-| Wet days, month matched | 70.9% |
+| Wet days, month matched | 71.0% |
 
-The mix barely moves. Both kinds lose rides, and the classic bikes lose more, so the e-bike share rises about one point. This is a small change, and it matters for reading the other findings: the −14.7% city figure is not a bike-mix effect.
+The mix barely moves. Both kinds lose rides, and the classic bikes lose more, so the e-bike share rises about one point, from 69.8% to 71.0%. This is a small change, and it matters for reading the other findings: the −14.7% city figure is not a bike-mix effect.
 
 ---
 
@@ -113,10 +113,12 @@ Run from the project folder with `../venv/bin/python`.
 ```
 python/04_run_sql.py 06    # the drop by bike kind
 python/04_run_sql.py 07    # the rider and season splits
+python/04_run_sql.py 08    # the bike mix
 ```
 
 `sql/06_rain_by_bike_type.sql` writes
-`data/results/06_rain_by_bike_type.csv`, and
+`data/results/06_rain_by_bike_type.csv`,
 `sql/07_rain_by_bike_type_split.sql` writes
-`data/results/07_rain_by_bike_type_split.csv`. Change the 1 mm rule and
-the numbers move.
+`data/results/07_rain_by_bike_type_split.csv`, and `sql/08_bike_mix.sql`
+writes `data/results/08_bike_mix.csv`. Change the 1 mm rule and the
+numbers move.
