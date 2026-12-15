@@ -24,8 +24,8 @@ Sub-questions:
 
 | Source | What it gives | How it is fetched |
 |---|---|---|
-| Citi Bike trip data, public S3 bucket | Every trip: start and end time, start and end station, bike type, rider type | `python/01_fetch_month.py` |
-| Open-Meteo archive API | Daily rain, temperature, wind for New York | `python/02_fetch_weather.py` |
+| [Citi Bike trip data](https://s3.amazonaws.com/tripdata/index.html), public S3 bucket | Every trip: start and end time, start and end station, bike type, rider type | `python/01_fetch_month.py` |
+| [Open-Meteo archive API](https://open-meteo.com/en/docs/historical-weather-api) | Daily rain, temperature, wind for New York | `python/02_fetch_weather.py` |
 
 Scope: **April to September 2025**, six months, about 5.1 GB to
 download. Only about 10% of that stays on disk, because each month is
